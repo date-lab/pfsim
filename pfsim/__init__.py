@@ -1,6 +1,6 @@
 """
 Usage:
-  pfsim [-v | --verbose] <path/to/scenario>
+  pfsim [-v | --verbose] <path/to/scenario> <Parallel_number>
   pfsim (-h | --help)
 
 Options:
