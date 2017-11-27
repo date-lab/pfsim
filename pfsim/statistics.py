@@ -2,6 +2,7 @@ from logging import getLogger
 from math import inf, nan, sqrt
 
 import matplotlib.pyplot as plt
+import csv
 
 logger = getLogger(__name__)
 
@@ -65,6 +66,13 @@ class Samples:
         fig.savefig(path)
         plt.close(fig)
 
+    def csv_output(self, path):
+        with open(path, "w", newline="") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(["Value"])
+            for i in range(len(self.values)):
+                writer.writerow([self.values[i]])
+
 
 class TimeSeriesSamples(Samples):
     def __init__(self, name, store=True):
@@ -116,3 +124,10 @@ class TimeSeriesSamples(Samples):
         ax.plot(self.times, self.values)
         fig.savefig(path)
         plt.close(fig)
+
+    def csv_output(self, path):
+        with open(path, "w", newline="") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(["Time", " Value"])
+            for i in range(len(self.times)):
+                writer.writerow([self.times[i], self.values[i]])
